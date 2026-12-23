@@ -39,7 +39,7 @@ div.title {
     margin-top: 0px;
     font-weight: bold;
     font-size: 180%;
-    color: #FF7C02;
+    color: #AE5800;
 }
 div.header {
     border-bottom: none;
@@ -80,12 +80,20 @@ div#main-nav {
     background-image: none;
 }
 
+/* Make navigation tabs look like those in the IMP manual (doxygen 1.18) */
 .tablist li {
     background-image: none;
 }
 
 .tablist a {
     background-image: none;
+    margin: 5px 0;
+    font-weight: normal;
+    text-shadow: none;
+}
+
+.tablist li.current {
+    position: relative;
 }
 
 .tablist li.current a {
@@ -94,15 +102,26 @@ div#main-nav {
     text-shadow: 0px 1px 1px rgba(255, 255, 255, 0.9);
 }
 
-.tablist li a:hover {
-    background-image: url('tab_a.png');
-    background-repeat:repeat-x;
-    color: #fff;
-    text-shadow: 0px 1px 1px rgba(0, 0, 0, 1.0);
+/* Underline the current tab */
+.tablist li.current a:after {
+    content: '';
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    top: 35px;
+    height: 1px;
+    display: block;
+    background-color: #9CAFD4;
+    border: 1px solid #9CAFD4;
+    border-radius: 2px 2px 0px 0px;
 }
 
-.tablist li, li.current {
+.tablist li a:hover {
     background-image: none;
+    background-color: #283A5D;
+    border-radius: 5px;
+    color: #fff;
+    text-shadow: 0px 1px 1px rgba(0, 0, 0, 1.0);
 }
 
 hr.footer {

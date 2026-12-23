@@ -604,6 +604,14 @@ def make_doxyfile(root, tags):
                 line = 'HTML_HEADER = "%s/header.html"\n' % DOXDIR
             elif line.startswith('HTML_FOOTER '):
                 line = 'HTML_FOOTER = "%s/footer.html"\n' % DOXDIR
+            elif line.startswith('HTML_DYNAMIC_MENUS '):
+                line = 'HTML_DYNAMIC_MENUS = NO\n'
+            elif line.startswith('DISABLE_INDEX '):
+                line = 'DISABLE_INDEX = NO\n'
+            elif line.startswith('GENERATE_TREEVIEW '):
+                line = 'GENERATE_TREEVIEW = NO\n'
+            elif line.startswith('HTML_COLORSTYLE '):
+                line = 'HTML_COLORSTYLE = LIGHT\n'
             elif line.startswith('GENERATE_LATEX '):
                 line = 'GENERATE_LATEX = NO\n'
             elif line.startswith('USE_MATHJAX '):
@@ -691,17 +699,24 @@ def get_license_link():
 def patch_html(filename, repo, source, branch, license_link):
     # Path to Jupyter notebook relative to the top of the repo
     path = os.path.relpath(os.getcwd(), TOPDIR)
-    edit_link = '  $(\'#main-menu\').append(\'<li style="float:right"><div id="github_edit"><a href="https://github.com/salilab/%s/blob/%s/%s/.template.%s.ipynb"><i class="fab fa-github"></i> Edit on GitHub</a></div></li>\');\n' % (repo, branch, path, source[:-3])
+    edit_link = (
+        '      <li><a href="https://github.com/salilab/%s/blob/%s/%s/'
+        '.template.%s.ipynb"><i class="fab fa-github"></i> '
+        'Edit on GitHub</a></li>\n' % (repo, branch, path, source[:-3]))
 
     with open(filename) as fh:
         contents = fh.readlines()
-    patched = False
+    patched = in_tabs = False
     with open(filename, 'w') as fh:
         for line in contents:
-            fh.write(line)
-            if line.startswith("  initMenu('',false,false"):
-                patched = True
+            # Add link to the end of the first row of navigation tabs
+            if '<div id="navrow1"' in line:
+                in_tabs = True
+            elif in_tabs and line.strip() == '</ul>':
                 fh.write(edit_link)
+                in_tabs = False
+                patched = True
+            fh.write(line)
             if line.startswith('<hr class="footer"'):
                 fh.write(license_link)
     if not patched:
@@ -710,16 +725,18 @@ def patch_html(filename, repo, source, branch, license_link):
 
 
 def fix_menu_links(imp_version):
-    # The generated html/menudata.js contains links to the IMP nightly build.
+    # The navigation tabs in the generated HTML link to the IMP nightly build.
     # Patch this if necessary to make the links go to the stable release
     # instead.
     if imp_version == 'nightly':
         return
-    fname = 'html/menudata.js'
-    with open(fname, 'r') as fh:
-        contents = fh.read()
-    with open(fname, 'w') as fh:
-        fh.write(contents.replace('nightly', imp_version))
+    for fname in glob.glob('html/*.html'):
+        with open(fname) as fh:
+            contents = fh.read()
+        with open(fname, 'w') as fh:
+            fh.write(contents.replace(
+                'integrativemodeling.org/nightly/doc/',
+                'integrativemodeling.org/%s/doc/' % imp_version))
 
 
 def fix_md_html_files():

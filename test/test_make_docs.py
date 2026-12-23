@@ -37,9 +37,9 @@ if len(sys.argv) >= 2 and sys.argv[1] == '-s':
         print("%-23s=" % name)
 else:
     os.mkdir('html')
-    make_file('html', 'index.html', "$(function() {\\n  initMenu('',false,false,'search.php','Search');\\n});\\n<hr class=\\"footer\\"/>\\n")
+    make_file('html', 'index.html', '<div id="navrow1" class="tabs">\\n<ul class="tablist">\\n</ul>\\n</div>\\n<hr class="footer"/>\\n')
     make_file('html', 'pages.html', 'foo')
-    make_file('html', 'menudata.js', 'foo')
+    make_file('html', 'doxygen_crawl.html', 'foo')
 """
 
 @contextlib.contextmanager
