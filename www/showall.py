@@ -148,12 +148,12 @@ from source code</a> from the git <tt>develop</tt> branch.
 
 <div id="container">
 
-<div id="top">
+<div id="main-nav">
   <div id="navrow1" class="tabs">
     <ul class="tablist">
       <li><a href="//integrativemodeling.org/%(stable)s/doc/manual/">IMP Manual</a></li>
       <li><a href="//integrativemodeling.org/%(stable)s/doc/ref/">Reference Guide</a></li>
-      <li><a href="//integrativemodeling.org/tutorials/">Tutorial Index</a></li>
+      <li class="current"><a href="//integrativemodeling.org/tutorials/">Tutorial Index</a></li>
       <li><a href="https://github.com/salilab/tutorial_tools/blob/main/www/showall.py"><i class="fab fa-github"></i> Edit on GitHub</a></li>
     </ul>
   </div>
