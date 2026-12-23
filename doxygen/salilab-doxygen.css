@@ -201,3 +201,10 @@ div.output {
   margin-left: 2em;
   font-size: small;
 }
+
+/* Don't let the main content of tutorials scroll independently of the
+   main window */
+#doc-content {
+  height: auto !important;
+  overflow: visible;
+}
