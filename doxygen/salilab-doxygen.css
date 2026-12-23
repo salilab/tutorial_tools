@@ -208,3 +208,8 @@ div.output {
   height: auto !important;
   overflow: visible;
 }
+
+/* Line up code with the rest of the text */
+t, code, kbd {
+  vertical-align: baseline;
+}
