@@ -142,7 +142,8 @@ class RefLinks(object):
             if f.startswith('class') and f.endswith('.html'):
                 return f[5:-5].replace('_1_1', '::').replace('__', '_')
         for meth in cls:
-            if (meth.tag == 'member' and meth.attrib.get('kind') == 'function'):
+            if (meth.tag == 'member'
+                    and meth.attrib.get('kind') in ('function', 'typedef')):
                 methname = meth.find('name').text
                 anchorfile = meth.find('anchorfile').text
                 url = (urltop + anchorfile + '#' + meth.find('anchor').text)
